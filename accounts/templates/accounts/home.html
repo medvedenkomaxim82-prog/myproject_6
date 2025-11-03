@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Головна</title>
+    <link rel="stylesheet" href="{% static 'accounts/forms.css' %}">
+</head>
+<body>
+    <h1>Вітаємо у системі!</h1>
+    {% if user.is_authenticated %}
+        <p>Ви увійшли як <b>{{ user.username }}</b></p>
+        <a href="{% url 'logout' %}">Вихід</a>
+    {% else %}
+        <p><a href="{% url 'register' %}">Реєстрація</a></p>
+        <p><a href="{% url 'login' %}">Вхід</a></p>
+        <p><a href="{% url 'admin_register' %}">Реєстрація адміністратора</a></p>
+    {% endif %}
+</body>
+</html>
